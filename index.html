@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>玄域修道录 · 无限挂机版</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Microsoft Yahei",sans-serif;
+      background:#020617;
+      color:#e5e7eb;
+    }
+    .page{
+      max-width:1200px;
+      margin:16px auto 40px;
+      padding:16px;
+      background:radial-gradient(circle at top,#111827 0,#020617 55%);
+      border-radius:16px;
+      box-shadow:0 25px 50px rgba(0,0,0,0.6);
+      border:1px solid rgba(148,163,184,0.35);
+    }
+    h1{
+      font-size:22px;
+      letter-spacing:2px;
+      margin-bottom:8px;
+      color:#e5e7eb;
+      text-shadow:0 0 16px rgba(96,165,250,0.6);
+    }
+    .subtitle{
+      font-size:12px;
+      color:#9ca3af;
+      margin-bottom:12px;
+    }
+    .top-bar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:12px;
+      background:linear-gradient(90deg,rgba(15,23,42,0.9),rgba(8,47,73,0.8));
+      border:1px solid rgba(59,130,246,0.5);
+      margin-bottom:12px;
+    }
+    .top-chip{
+      font-size:12px;
+      padding:3px 8px;
+      border-radius:999px;
+      background:rgba(15,23,42,0.8);
+      border:1px solid rgba(148,163,184,0.4);
+      display:flex;
+      align-items:center;
+      gap:4px;
+    }
+    .label{color:#9ca3af;}
+    .value{color:#e5e7eb;font-weight:600;}
+    .hp-bar,.mp-bar,.exp-bar{
+      position:relative;
+      width:140px;
+      height:12px;
+      border-radius:999px;
+      overflow:hidden;
+      background:#020617;
+      border:1px solid rgba(30,64,175,0.8);
+    }
+    .hp-fill,.mp-fill,.exp-fill{
+      position:absolute;
+      left:0;top:0;bottom:0;
+    }
+    .hp-fill{background:linear-gradient(90deg,#ef4444,#f97316);}
+    .mp-fill{background:linear-gradient(90deg,#0ea5e9,#6366f1);}
+    .exp-fill{background:linear-gradient(90deg,#22c55e,#a3e635);}
+    .layout{
+      display:grid;
+      grid-template-columns:270px minmax(0,1.7fr) 260px;
+      gap:10px;
+    }
+    .panel{
+      background:rgba(15,23,42,0.9);
+      border-radius:12px;
+      padding:10px;
+      border:1px solid rgba(55,65,81,0.9);
+      box-shadow:0 10px 25px rgba(0,0,0,0.6);
+      margin-bottom:10px;
+    }
+    .panel-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:6px;
+    }
+    .panel-title{
+      font-size:14px;
+      font-weight:600;
+      letter-spacing:1px;
+      color:#e5e7eb;
+    }
+    .tag{
+      font-size:11px;
+      padding:1px 6px;
+      border-radius:999px;
+      background:rgba(30,64,175,0.5);
+      color:#c4ddff;
+      border:1px solid rgba(96,165,250,0.6);
+    }
+    .stat-row{
+      display:flex;
+      justify-content:space-between;
+      font-size:12px;
+      padding:2px 0;
+    }
+    .stat-label{color:#9ca3af;}
+    .stat-value{color:#e5e7eb;}
+    .btn-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-top:6px;
+    }
+    button{
+      font-size:12px;
+      padding:4px 9px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      background:linear-gradient(90deg,#1d4ed8,#2563eb);
+      color:#e5e7eb;
+      box-shadow:0 4px 10px rgba(37,99,235,0.5);
+      transition:all .15s;
+    }
+    button.small{
+      padding:3px 7px;
+      font-size:11px;
+      border-radius:6px;
+      box-shadow:none;
+    }
+    button.secondary{
+      background:rgba(31,41,55,0.9);
+      box-shadow:0 0 0 1px rgba(148,163,184,0.4);
+    }
+    button.danger{
+      background:linear-gradient(90deg,#b91c1c,#ef4444);
+    }
+    button:disabled{
+      opacity:0.45;
+      cursor:not-allowed;
+      box-shadow:none;
+    }
+    button:hover:not(:disabled){
+      transform:translateY(-1px);
+      box-shadow:0 8px 18px rgba(37,99,235,0.65);
+    }
+    .tabs{
+      display:flex;
+      border-bottom:1px solid rgba(55,65,81,0.9);
+      margin-bottom:6px;
+      gap:4px;
+    }
+    .tab{
+      padding:4px 8px;
+      font-size:12px;
+      cursor:pointer;
+      border-radius:8px 8px 0 0;
+      background:transparent;
+      color:#9ca3af;
+    }
+    .tab.active{
+      background:rgba(15,23,42,0.95);
+      color:#e5e7eb;
+      border:1px solid rgba(75,85,99,0.9);
+      border-bottom-color:transparent;
+    }
+    .tab-content{display:none;font-size:12px;}
+    .tab-content.active{display:block;}
+    .scroll-box{
+      max-height:260px;
+      overflow:auto;
+      padding-right:4px;
+      font-size:12px;
+    }
+    .log-line{margin-bottom:2px;}
+    .log-battle{color:#f97316;}
+    .log-system{color:#a5b4fc;}
+    .log-loot{color:#22c55e;}
+    .map-list{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:4px;
+      margin-bottom:6px;
+    }
+    .map-card{
+      border-radius:8px;
+      padding:6px;
+      background:rgba(15,23,42,0.95);
+      border:1px solid rgba(55,65,81,0.9);
+      cursor:pointer;
+      font-size:11px;
+    }
+    .map-card:hover{
+      border-color:rgba(96,165,250,0.9);
+      box-shadow:0 0 10px rgba(37,99,235,0.6);
+    }
+    .map-name{font-weight:600;color:#e5e7eb;margin-bottom:2px;}
+    .map-req{color:#fbbf24;margin-left:4px;}
+    .map-desc{color:#9ca3af;font-size:11px;}
+    .map-extra{color:#a5b4fc;font-size:11px;margin-top:2px;}
+    .badge{
+      display:inline-block;
+      padding:0 5px;
+      border-radius:999px;
+      font-size:10px;
+      border:1px solid rgba(148,163,184,0.5);
+      margin-left:4px;
+    }
+    .rare-0{color:#9ca3af;}
+    .rare-1{color:#22c55e;}
+    .rare-2{color:#38bdf8;}
+    .rare-3{color:#a855f7;}
+    .rare-4{color:#f97316;}
+    .rare-5{color:#facc15;}
+    .rare-6{color:#f87171;}
+    .equip-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:4px;
+      margin-top:6px;
+    }
+    .equip-slot-box {
+      border:1px solid #111827;
+      border-radius:8px;
+      padding:4px 6px;
+      min-height:40px;
+      font-size:12px;
+      background:#020617;
+    }
+    .item-list{
+      max-height:220px;
+      overflow:auto;
+      font-size:12px;
+      padding-right:4px;
+    }
+    .item-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:3px 0;
+      border-bottom:1px dashed rgba(31,41,55,0.9);
+    }
+    .item-row:last-child{border-bottom:none;}
+    .quality-tag{
+      padding:1px 4px;
+      border-radius:5px;
+      font-size:10px;
+      margin-left:4px;
+      border:1px solid rgba(148,163,184,0.6);
+    }
+    select{
+      background:#020617;
+      color:#e5e7eb;
+      border-radius:6px;
+      border:1px solid rgba(75,85,99,0.9);
+      font-size:11px;
+      padding:2px 4px;
+    }
+    .filter-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:4px;
+      font-size:11px;
+      gap:4px;
+    }
+    .filter-label{color:#9ca3af;}
+    .filter-group{display:flex;gap:4px;align-items:center;}
+    .pet-card{
+      padding:4px;
+      border-radius:8px;
+      border:1px solid rgba(55,65,81,0.9);
+      margin-bottom:4px;
+      font-size:11px;
+      cursor:pointer;
+    }
+    .pet-card.active{
+      border-color:rgba(129,140,248,0.9);
+      box-shadow:0 0 10px rgba(79,70,229,0.8);
+    }
+    .pet-name{color:#e5e7eb;font-weight:600;}
+    .pet-xp-bar{
+      width:100%;
+      height:6px;
+      border-radius:999px;
+      background:#020617;
+      border:1px solid rgba(30,64,175,0.9);
+      margin-top:2px;
+      overflow:hidden;
+    }
+    .pet-xp-fill{
+      height:100%;
+      width:0;
+      background:linear-gradient(90deg,#22c55e,#a3e635);
+    }
+    a, a:visited{
+      color:#93c5fd;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <h1>玄域修道录 · 无限挂机版</h1>
+  <div class="subtitle">说明：击败怪物后自动恢复气血真气；挂机失败也不会中断，只是该次战斗没有奖励。</div>
+
+  <div class="top-bar">
+    <div class="top-chip"><span class="label">道号</span><span class="value" id="topName">无名散修</span></div>
+    <div class="top-chip"><span class="label">境界</span><span class="value" id="topRealm">炼气期初期</span></div>
+    <div class="top-chip">
+      <span class="label">气血</span>
+      <div class="hp-bar">
+        <div class="hp-fill" id="hpFill"></div>
+      </div>
+      <span class="value" id="topHp">0/0</span>
+    </div>
+    <div class="top-chip">
+      <span class="label">真气</span>
+      <div class="mp-bar">
+        <div class="mp-fill" id="mpFill"></div>
+      </div>
+      <span class="value" id="topMp">0/0</span>
+    </div>
+    <div class="top-chip">
+      <span class="label">灵石</span><span class="value" id="topGold">0</span>
+    </div>
+    <div class="top-chip">
+      <span class="label">战力</span><span class="value" id="topPower">0</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- 左侧角色 -->
+    <div>
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">角色与境界</div>
+          <div class="tag">修行总览</div>
+        </div>
+        <div class="stat-row"><span class="stat-label">道号</span><span class="stat-value" id="roleName">无名散修</span></div>
+        <div class="stat-row"><span class="stat-label">境界</span><span class="stat-value" id="roleRealm"></span></div>
+        <div class="stat-row"><span class="stat-label">境界灵气</span><span class="stat-value" id="roleQi"></span></div>
+        <div class="stat-row"><span class="stat-label">灵根资质</span><span class="stat-value" id="roleRoot"></span></div>
+        <div class="stat-row"><span class="stat-label">可分配属性</span><span class="stat-value" id="freeAttr">0</span></div>
+        <div class="btn-row">
+          <button id="btnBreak">尝试突破</button>
+          <button id="btnAutoAlloc" class="secondary small">智能分配属性</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">属性与战力</div>
+          <div class="tag">提升修为与体魄</div>
+        </div>
+        <div class="stat-row"><span class="stat-label">攻击</span><span class="stat-value" id="statAtk"></span></div>
+        <div class="stat-row"><span class="stat-label">防御</span><span class="stat-value" id="statDef"></span></div>
+        <div class="stat-row"><span class="stat-label">战力</span><span class="stat-value" id="statPower"></span></div>
+        <div class="stat-row"><span class="stat-label">力量</span><span class="stat-value" id="attrStr"></span></div>
+        <div class="stat-row"><span class="stat-label">体魄</span><span class="stat-value" id="attrPhy"></span></div>
+        <div class="stat-row"><span class="stat-label">神识</span><span class="stat-value" id="attrSoul"></span></div>
+        <div class="stat-row"><span class="stat-label">机缘</span><span class="stat-value" id="attrLuck"></span></div>
+        <div class="btn-row">
+          <button class="small secondary" data-addattr="str">+ 力量</button>
+          <button class="small secondary" data-addattr="phy">+ 体魄</button>
+          <button class="small secondary" data-addattr="soul">+ 神识</button>
+          <button class="small secondary" data-addattr="lucky">+ 机缘</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">快捷操作</div>
+          <div class="tag">存档 & 读档</div>
+        </div>
+        <div class="btn-row">
+          <button id="btnSave" class="secondary small">手动存档</button>
+          <button id="btnLoad" class="secondary small">读取存档</button>
+          <button id="btnReset" class="danger small">重开号</button>
+        </div>
+        <div style="margin-top:4px;font-size:11px;color:#9ca3af;">提示：游戏会自动每30秒本地存档一次。</div>
+      </div>
+    </div>
+
+    <!-- 中间：地图 & 战斗 -->
+    <div>
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">修炼地图</div>
+          <div class="tag">选择挂机地点</div>
+        </div>
+        <div class="map-list" id="mapList"></div>
+        <div class="btn-row">
+          <button id="btnStop" class="secondary small">停止挂机</button>
+          <span style="font-size:11px;color:#9ca3af;" id="exploreStateLabel">当前未挂机</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="tabs">
+          <div class="tab active" data-tab="battle">战斗记录</div>
+          <div class="tab" data-tab="system">系统提示</div>
+        </div>
+        <div class="tab-content active" id="tab-battle">
+          <div class="scroll-box" id="battleLog"></div>
+        </div>
+        <div class="tab-content" id="tab-system">
+          <div class="scroll-box" id="systemLog"></div>
+        </div>
+        <div style="margin-top:4px;font-size:11px;color:#9ca3af;">
+          当前挂机地图：<span id="currentMapName">无</span>
+          <span id="exploringStatus" style="display:none;">（正在无限挂机中...）</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧：装备、灵宠、背包、商城 -->
+    <div>
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">当前装备</div>
+          <div class="tag">可视化穿戴</div>
+        </div>
+        <div class="stat-row"><span class="stat-label">武器</span><span class="stat-value" id="slotWeapon">未装备</span></div>
+        <div class="stat-row"><span class="stat-label">护甲</span><span class="stat-value" id="slotArmor">未装备</span></div>
+        <div class="stat-row"><span class="stat-label">头冠</span><span class="stat-value" id="slotHead">未装备</span></div>
+        <div class="stat-row"><span class="stat-label">项链</span><span class="stat-value" id="slotNeck">未装备</span></div>
+        <div class="stat-row"><span class="stat-label">戒指</span><span class="stat-value" id="slotRing">未装备</span></div>
+        <div class="stat-row"><span class="stat-label">腰带</span><span class="stat-value" id="slotBelt">未装备</span></div>
+        <div class="stat-row"><span class="stat-label">鞋靴</span><span class="stat-value" id="slotBoot">未装备</span></div>
+        <div class="stat-row"><span class="stat-label">法宝</span><span class="stat-value" id="slotRelic">未装备</span></div>
+        <div id="equipGrid" class="equip-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">灵宠</div>
+          <div class="tag">出战一只</div>
+        </div>
+        <div id="petList" class="scroll-box" style="max-height:140px;"></div>
+        <div style="margin-top:4px;font-size:11px;color:#9ca3af;">提示：部分精英 / 首领怪物有几率被收服为灵宠。</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">百宝袋 & 商城</div>
+          <div class="tag">丹药 / 材料 / 法器</div>
+        </div>
+        <div class="tabs">
+          <div class="tab active" data-tab="bag">背包</div>
+          <div class="tab" data-tab="shop">商城</div>
+        </div>
+        <div class="tab-content active" id="tab-bag">
+          <div class="item-list" id="bagList"></div>
+        </div>
+        <div class="tab-content" id="tab-shop">
+          <div class="item-list" id="shopList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部：法器仓库 & 锻造 -->
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">法器仓库 & 锻造台</div>
+      <div class="tag">一键出售 / 材料锻造</div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" data-tab="warehouse">法器仓库</div>
+      <div class="tab" data-tab="forge">锻造台</div>
+    </div>
+    <div class="tab-content active" id="tab-warehouse">
+      <div class="filter-row">
+        <span class="filter-label">一键出售品质</span>
+        <div class="filter-group">
+          <select id="sellQualitySelect">
+            <option value="0">粗制及以下</option>
+            <option value="1">普通及以下</option>
+            <option value="2">精良及以下</option>
+            <option value="3">上品及以下</option>
+            <option value="4">极品及以下</option>
+          </select>
+          <button id="btnSellByQuality" class="small secondary">一键出售</button>
+          <button id="btnSellAll" class="small danger">出售全部未装备</button>
+        </div>
+      </div>
+      <div class="item-list" id="warehouseList" style="margin-top:4px;"></div>
+    </div>
+    <div class="tab-content" id="tab-forge">
+      <div class="item-list" id="forgeList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ----------------- 基础数据 -----------------
+const REALM_NAMES = ['炼气期','筑基期','结丹期','金丹期','元婴期','化神期','炼虚期','合体期','大乘期','渡劫期'];
+const STAGE_NAMES = ['初期','中期','后期'];
+const REALM_BASE_REQ = [200,600,1800,5400,12000,26000,50000,90000,160000,260000]; // 每小境界基础需求
+
+function getRealmDisplay(p){
+  const name = REALM_NAMES[p.realmBig] || REALM_NAMES[REALM_NAMES.length-1];
+  const stage = STAGE_NAMES[p.realmStage] || STAGE_NAMES[0];
+  return name + stage;
+}
+function getRealmReq(p){
+  const base = REALM_BASE_REQ[p.realmBig] || REALM_BASE_REQ[REALM_BASE_REQ.length-1];
+  return base * (p.realmStage + 1);
+}
+
+const QUALITY_NAMES = ['粗制','普通','精良','上品','极品','灵品','神品'];
+
+const SLOTS = [
+  {id:'weapon',label:'武器'},
+  {id:'armor',label:'护甲'},
+  {id:'head',label:'头冠'},
+  {id:'neck',label:'项链'},
+  {id:'ring',label:'戒指'},
+  {id:'belt',label:'腰带'},
+  {id:'boot',label:'鞋靴'},
+  {id:'relic',label:'法宝'},
+];
+
+const MAPS = [
+  {name:'云岚村外围',desc:'山村外围，灵气稀薄但相对安全。',reqRealm:0,baseLvl:2,danger:1},
+  {name:'流沙荒漠',desc:'风沙肆虐，土属性妖兽出没。',reqRealm:0,baseLvl:5,danger:1.2},
+  {name:'青竹密林',desc:'竹影深处有灵兽出没。',reqRealm:1,baseLvl:9,danger:1.4},
+  {name:'赤焰山脉',desc:'火毒弥漫，适合淬炼肉身。',reqRealm:1,baseLvl:13,danger:1.6},
+  {name:'幽水寒潭',desc:'阴寒之地，水鬼暗伏。',reqRealm:2,baseLvl:18,danger:1.8},
+  {name:'雷鸣峡谷',desc:'雷霆轰鸣，雷属性灵兽滋生。',reqRealm:3,baseLvl:24,danger:2.1},
+  {name:'千幻秘境',desc:'迷阵环绕，幻术纵横。',reqRealm:4,baseLvl:30,danger:2.4},
+  {name:'玄冥古城',desc:'被毁的古修真城池，阴魂不散。',reqRealm:5,baseLvl:38,danger:2.8},
+  {name:'天墟战场',desc:'上古大战遗迹，杀气滔天。',reqRealm:6,baseLvl:46,danger:3.2},
+  {name:'九天雷海',desc:'渡劫者的终极试炼之地。',reqRealm:7,baseLvl:60,danger:4.0}
+];
+
+const PET_TEMPLATES = [
+  {name:'赤瞳野狼',attack:8},
+  {name:'灵竹熊猫',attack:10},
+  {name:'熔岩火蜥',attack:14},
+  {name:'幽潭冰蟒',attack:18},
+  {name:'雷角灵鹿',attack:22},
+  {name:'千幻狐',attack:26},
+  {name:'玄冥鬼鸦',attack:32},
+  {name:'天墟战猿',attack:40},
+  {name:'九天雷鹏',attack:55},
+  {name:'混沌幼龙',attack:70}
+];
+
+// 百宝袋物品
+const BAG_ITEMS_DEF = [
+  {id:'hp_small',name:'回春散',type:'potion',quality:1,desc:'立刻恢复30%气血。',effect:'hp30'},
+  {id:'hp_big',name:'大还丹',type:'potion',quality:2,desc:'立刻恢复100%气血。',effect:'hp100'},
+  {id:'qi_small',name:'聚灵散',type:'qi',quality:1,desc:'立刻获得500点境界灵气。',effect:'qi500'},
+  {id:'qi_big',name:'玄灵丹',type:'qi',quality:2,desc:'立刻获得2000点境界灵气。',effect:'qi2000'},
+  {id:'root_pill',name:'洗髓伐骨丹',type:'tool',quality:3,desc:'永久提升1点灵根资质（最高15）。',effect:'rootUp'},
+  {id:'ore1',name:'玄铁矿',type:'mat',quality:1,desc:'基础锻造材料，可锻造粗制与普通法器。',effect:null},
+  {id:'ore2',name:'赤金矿',type:'mat',quality:2,desc:'优质锻造材料，可锻造精良以上法器。',effect:null},
+  {id:'wood',name:'灵木',type:'mat',quality:2,desc:'多用于锻造木属性武器。',effect:null},
+  {id:'jade',name:'寒玉',type:'mat',quality:2,desc:'可用于锻造防御类法器。',effect:null},
+  {id:'fire',name:'火晶石',type:'mat',quality:3,desc:'蕴含炽烈火灵，可锻造火属性武器。',effect:null},
+  {id:'silver',name:'雷银砂',type:'mat',quality:3,desc:'珍稀雷属性材料，多用于顶级法器。',effect:null}
+];
+
+const SHOP_ITEMS = [
+  {id:'shop_hp_small',ref:'hp_small',price:50},
+  {id:'shop_hp_big',ref:'hp_big',price:200},
+  {id:'shop_qi_small',ref:'qi_small',price:120},
+  {id:'shop_qi_big',ref:'qi_big',price:400},
+  {id:'shop_root',ref:'root_pill',price:2500}
+];
+
+// 锻造配方
+const FORGE_RECIPES = [
+  {
+    id:'forge_sword_basic',
+    name:'灵木长剑',
+    desc:'前期通用木属性武器。',
+    costs:{ore1:6,wood:4},
+    gold:200,
+    make:function(){
+      return makeGear({
+        name:'灵木长剑',
+        slot:'weapon',
+        quality:2,
+        levelReq:3,
+        atk:32,
+        def:0,
+        element:'木'
+      });
+    }
+  },
+  {
+    id:'forge_robe_basic',
+    name:'寒玉道袍',
+    desc:'兼具防御与灵性。',
+    costs:{ore1:4,jade:4},
+    gold:220,
+    make:function(){
+      return makeGear({
+        name:'寒玉道袍',
+        slot:'armor',
+        quality:2,
+        levelReq:3,
+        atk:0,
+        def:38,
+        element:'水'
+      });
+    }
+  },
+  {
+    id:'forge_random_high',
+    name:'随机上品法器',
+    desc:'消耗大量材料与灵石锻造一件与你境界相符的上品法器。',
+    costs:{ore2:6,wood:5,fire:3,silver:2},
+    gold:680,
+    make:function(){
+      const tier = Math.min(MAPS.length-1, gameState.player.realmBig+1);
+      const tpl = randomGearTemplate(tier);
+      tpl.quality = Math.max(tpl.quality,3);
+      return makeGear(tpl);
+    }
+  }
+];
+
+// ----------------- 状态 -----------------
+let gameState = null;
+
+function defaultState(){
+  return {
+    player:{
+      name:'无名散修',
+      realmBig:0,
+      realmStage:0,
+      qi:0,
+      rootQuality:6,
+      maxHp:120,
+      hp:120,
+      maxMp:60,
+      mp:60,
+      baseAttack:15,
+      baseDefense:8,
+      power:0,
+      gold:0,
+      attrs:{str:5,phy:5,soul:5,lucky:3,free:0}
+    },
+    inventory:[], // 法器
+    bag:[],       // 材料/丹药
+    pets:[],
+    activePetId:null,
+    exploring:false,
+    currentMap:null,
+    stats:{
+      totalKills:0,
+      eliteKills:0,
+      bossKills:0
+    }
+  };
+}
+
+// ----------------- 工具函数 -----------------
+function getBagDef(id){
+  return BAG_ITEMS_DEF.find(x=>x.id===id);
+}
+function addBagItem(id,count){
+  const def=getBagDef(id);
+  if(!def) return;
+  const entry=gameState.bag.find(x=>x.defId===id);
+  if(entry) entry.count+=count;
+  else gameState.bag.push({defId:id,count:count});
+}
+function getBagCount(id){
+  const entry=gameState.bag.find(x=>x.defId===id);
+  return entry?entry.count:0;
+}
+function consumeBagItem(id,count){
+  const entry=gameState.bag.find(x=>x.defId===id);
+  if(!entry || entry.count<count) return false;
+  entry.count-=count;
+  if(entry.count<=0){
+    gameState.bag = gameState.bag.filter(x=>x!==entry);
+  }
+  return true;
+}
+
+function calcPower(p){
+  const base = p.baseAttack*1.6 + p.baseDefense*1.2 + p.maxHp*0.3;
+  const attr = (p.attrs.str+p.attrs.phy+p.attrs.soul)*2 + p.attrs.lucky*1.5;
+  let equipAtk=0,equipDef=0;
+  gameState.inventory.forEach(it=>{
+    if(it.equipped){
+      equipAtk+=it.attack;
+      equipDef+=it.defense;
+    }
+  });
+  const equip = (equipAtk*1.8 + equipDef*1.4);
+  return Math.floor(base + attr + equip);
+}
+
+function recalcStats(){
+  const p=gameState.player;
+  let gearAtk=0,gearDef=0;
+  gameState.inventory.forEach(it=>{
+    if(it.equipped){
+      gearAtk+=it.attack;
+      gearDef+=it.defense;
+    }
+  });
+  p.attack = p.baseAttack + p.attrs.str*2 + gearAtk;
+  p.defense = p.baseDefense + p.attrs.phy*2 + gearDef;
+  p.maxHp = 120 + p.attrs.phy*12;
+  p.maxMp = 60 + p.attrs.soul*10;
+  if(p.hp>p.maxHp) p.hp=p.maxHp;
+  if(p.mp>p.maxMp) p.mp=p.maxMp;
+  p.power = calcPower(p);
+}
+
+function makeGear(tpl){
+  const id = Date.now() + '_' + Math.random().toString(16).slice(2);
+  return {
+    id,
+    name:tpl.name,
+    slot:tpl.slot,
+    quality:tpl.quality,
+    levelReq:tpl.levelReq || 0,
+    attack:tpl.atk||0,
+    defense:tpl.def||0,
+    element:tpl.element||'无',
+    equipped:false
+  };
+}
+
+function randomGearTemplate(mapIndex){
+  const baseLvl = MAPS[mapIndex].baseLvl;
+  const qRoll = Math.random();
+  let quality = 0;
+  if(qRoll>0.9) quality=3;
+  else if(qRoll>0.7) quality=2;
+  else if(qRoll>0.4) quality=1;
+  const slot = SLOTS[Math.floor(Math.random()*SLOTS.length)].id;
+  const atkBase = baseLvl*3 + Math.random()*baseLvl*1.5;
+  const defBase = baseLvl*2 + Math.random()*baseLvl*1.2;
+  const isWeapon = (slot==='weapon' || slot==='relic');
+  const atk = isWeapon?Math.floor(atkBase*(1+quality*0.5)):Math.floor(atkBase*0.3);
+  const def = isWeapon?Math.floor(defBase*0.4):Math.floor(defBase*(1+quality*0.5));
+  const elements = ['金','木','水','火','土','雷','风'];
+  const element = elements[Math.floor(Math.random()*elements.length)];
+  const namePrefix = ['粗制','灵纹','碧落','玄晶','焚天','雷霆','寂灭'][quality] || '凡品';
+  const slotName = SLOTS.find(s=>s.id===slot)?.label || '法器';
+  return {
+    name:namePrefix+slotName,
+    slot,
+    quality,
+    levelReq:Math.max(0,Math.floor(mapIndex/2)),
+    atk,
+    def,
+    element
+  };
+}
+
+function addGearFromDrop(mapIndex){
+  const tpl = randomGearTemplate(mapIndex);
+  const gear = makeGear(tpl);
+  gameState.inventory.push(gear);
+}
+
+// ----------------- UI 更新 -----------------
+function updateTopBar(){
+  const p=gameState.player;
+  document.getElementById('topName').textContent=p.name;
+  document.getElementById('topRealm').textContent=getRealmDisplay(p);
+  document.getElementById('topGold').textContent=p.gold;
+  document.getElementById('topPower').textContent=p.power;
+  document.getElementById('topHp').textContent=Math.round(p.hp)+'/'+Math.round(p.maxHp);
+  document.getElementById('topMp').textContent=Math.round(p.mp)+'/'+Math.round(p.maxMp);
+  const hpFill=document.getElementById('hpFill');
+  const mpFill=document.getElementById('mpFill');
+  hpFill.style.width=(p.hp/p.maxHp*100)+'%';
+  mpFill.style.width=(p.mp/p.maxMp*100)+'%';
+}
+
+function updateRolePanel(){
+  const p=gameState.player;
+  document.getElementById('roleName').textContent=p.name;
+  document.getElementById('roleRealm').textContent=getRealmDisplay(p);
+  document.getElementById('roleQi').textContent=Math.floor(p.qi)+' / '+getRealmReq(p);
+  let rootDesc='普通灵根';
+  if(p.rootQuality>=13) rootDesc='混沌神根';
+  else if(p.rootQuality>=10) rootDesc='天灵根';
+  else if(p.rootQuality>=8) rootDesc='上品灵根';
+  else if(p.rootQuality>=6) rootDesc='中品灵根';
+  else rootDesc='下品灵根';
+  document.getElementById('roleRoot').textContent=rootDesc+'（'+p.rootQuality+'）';
+  document.getElementById('freeAttr').textContent=p.attrs.free;
+  document.getElementById('statAtk').textContent=p.attack;
+  document.getElementById('statDef').textContent=p.defense;
+  document.getElementById('statPower').textContent=p.power;
+  document.getElementById('attrStr').textContent=p.attrs.str;
+  document.getElementById('attrPhy').textContent=p.attrs.phy;
+  document.getElementById('attrSoul').textContent=p.attrs.soul;
+  document.getElementById('attrLuck').textContent=p.attrs.lucky;
+}
+
+function updateEquipSlotsUI(){
+  const slotIds=['weapon','armor','head','neck','ring','belt','boot','relic'];
+  const grid=document.getElementById('equipGrid');
+  if(grid) grid.innerHTML='';
+  slotIds.forEach(id=>{
+    const domId='slot'+id.charAt(0).toUpperCase()+id.slice(1);
+    const span=document.getElementById(domId);
+    const item=gameState.inventory.find(it=>it.equipped && it.slot===id);
+    const slotInfo=SLOTS.find(s=>s.id===id);
+    const label=slotInfo?slotInfo.label:id;
+    let itemHtml='未装备';
+    if(item){
+      itemHtml='<span class="rare-'+item.quality+'">'+item.name+'</span><span class="badge">'+item.element+'</span>';
+    }
+    if(span){
+      if(item) span.innerHTML=itemHtml;
+      else span.textContent='未装备';
+    }
+    if(grid){
+      const box=document.createElement('div');
+      box.className='equip-slot-box';
+      box.innerHTML='<div class="stat-label">'+label+'</div><div class="stat-value">'+itemHtml+'</div>';
+      grid.appendChild(box);
+    }
+  });
+}
+
+function updateWarehouse(){
+  const list=document.getElementById('warehouseList');
+  list.innerHTML='';
+  const inv=gameState.inventory.slice().sort((a,b)=>b.quality-a.quality);
+  if(inv.length===0){
+    list.innerHTML='<div style="font-size:12px;color:#9ca3af;">暂无法器掉落，前往地图挂机击杀妖兽试试。</div>';
+    return;
+  }
+  inv.forEach(it=>{
+    const row=document.createElement('div');
+    row.className='item-row';
+    const left=document.createElement('div');
+    const qName=QUALITY_NAMES[it.quality]||'凡品';
+    left.innerHTML='<span class="rare-'+it.quality+'">'+it.name+'</span>'+
+      '<span class="quality-tag">'+qName+'</span>'+
+      '<span class="badge">'+it.element+'</span>'+
+      '<span style="margin-left:6px;color:#9ca3af;">攻+'+it.attack+' 防+'+it.defense+'</span>';
+    const right=document.createElement('div');
+    const equipBtn=document.createElement('button');
+    equipBtn.textContent=it.equipped?'卸下':'装备';
+    equipBtn.className='small secondary';
+    equipBtn.onclick=function(){
+      if(it.equipped){
+        it.equipped=false;
+      }else{
+        gameState.inventory.forEach(o=>{if(o.slot===it.slot) o.equipped=false;});
+        it.equipped=true;
+      }
+      recalcStats();
+      updateUI();
+    };
+    right.appendChild(equipBtn);
+    row.appendChild(left);
+    row.appendChild(right);
+    list.appendChild(row);
+  });
+}
+
+function updateBag(){
+  const list=document.getElementById('bagList');
+  list.innerHTML='';
+  if(gameState.bag.length===0){
+    list.innerHTML='<div style="font-size:12px;color:#9ca3af;">暂无道具，战斗有机会掉落丹药与材料。</div>';
+    return;
+  }
+  gameState.bag.forEach(entry=>{
+    const def=getBagDef(entry.defId);
+    if(!def) return;
+    const row=document.createElement('div');
+    row.className='item-row';
+    const left=document.createElement('div');
+    const qName=QUALITY_NAMES[def.quality]||'凡品';
+    left.innerHTML='<span class="rare-'+def.quality+'">'+def.name+'</span>'+
+      '<span class="quality-tag">'+qName+'</span>'+
+      '<span style="margin-left:6px;color:#9ca3af;">x'+entry.count+'</span>'+
+      '<div style="color:#6b7280;font-size:11px;">'+def.desc+'</div>';
+    const right=document.createElement('div');
+    if(def.effect){
+      const btn=document.createElement('button');
+      btn.textContent='使用';
+      btn.className='small secondary';
+      btn.onclick=function(){useBagItem(def.id);};
+      right.appendChild(btn);
+    }
+    row.appendChild(left);
+    row.appendChild(right);
+    list.appendChild(row);
+  });
+}
+
+function updateShop(){
+  const list=document.getElementById('shopList');
+  list.innerHTML='';
+  SHOP_ITEMS.forEach(s=>{
+    const def=getBagDef(s.ref);
+    if(!def) return;
+    const row=document.createElement('div');
+    row.className='item-row';
+    const left=document.createElement('div');
+    const qName=QUALITY_NAMES[def.quality]||'凡品';
+    left.innerHTML='<span class="rare-'+def.quality+'">'+def.name+'</span>'+
+      '<span class="quality-tag">'+qName+'</span>'+
+      '<span style="margin-left:6px;color:#9ca3af;">价格：'+s.price+' 灵石</span>'+
+      '<div style="color:#6b7280;font-size:11px;">'+def.desc+'</div>';
+    const right=document.createElement('div');
+    const btn=document.createElement('button');
+    btn.textContent='购买';
+    btn.className='small';
+    btn.onclick=function(){buyFromShop(s);};
+    right.appendChild(btn);
+    row.appendChild(left);
+    row.appendChild(right);
+    list.appendChild(row);
+  });
+}
+
+function updatePets(){
+  const list=document.getElementById('petList');
+  list.innerHTML='';
+  if(gameState.pets.length===0){
+    list.innerHTML='<div style="font-size:12px;color:#9ca3af;">尚未收服任何灵宠。击杀精英或首领时有一定几率收服。</div>';
+    return;
+  }
+  gameState.pets.forEach(pet=>{
+    const card=document.createElement('div');
+    card.className='pet-card'+(pet.id===gameState.activePetId?' active':'');
+    const title=document.createElement('div');
+    title.className='pet-name';
+    title.textContent='Lv.'+pet.level+' '+pet.name;
+    const attr=document.createElement('div');
+    attr.style.fontSize='11px';
+    attr.style.color='#9ca3af';
+    attr.textContent='攻击：'+pet.attack;
+    const bar=document.createElement('div');
+    bar.className='pet-xp-bar';
+    const fill=document.createElement('div');
+    fill.className='pet-xp-fill';
+    const need=pet.level*80;
+    fill.style.width=(Math.min(1,pet.xp/need)*100)+'%';
+    bar.appendChild(fill);
+    const xpText=document.createElement('div');
+    xpText.style.fontSize='10px';
+    xpText.style.color='#6b7280';
+    xpText.textContent='灵宠经验：'+pet.xp+'/'+need;
+    card.appendChild(title);
+    card.appendChild(attr);
+    card.appendChild(bar);
+    card.appendChild(xpText);
+    card.onclick=function(){
+      gameState.activePetId = pet.id===gameState.activePetId?null:pet.id;
+      updatePets();
+    };
+    list.appendChild(card);
+  });
+}
+
+function updateForge(){
+  const list=document.getElementById('forgeList');
+  list.innerHTML='';
+  FORGE_RECIPES.forEach(r=>{
+    const row=document.createElement('div');
+    row.className='item-row';
+    const left=document.createElement('div');
+    let costStr = '灵石 '+r.gold+'，';
+    const parts=[];
+    for(const k in r.costs){
+      const def=getBagDef(k);
+      const have=getBagCount(k);
+      const need=r.costs[k];
+      parts.push((def?def.name:k)+' '+have+'/'+need);
+    }
+    costStr += parts.join('，');
+    left.innerHTML='<span class="rare-3">'+r.name+'</span>'+
+      '<div style="color:#9ca3af;font-size:11px;">'+r.desc+'</div>'+
+      '<div style="color:#6b7280;font-size:11px;">消耗：'+costStr+'</div>';
+    const right=document.createElement('div');
+    const btn=document.createElement('button');
+    btn.textContent='锻造';
+    btn.className='small';
+    btn.onclick=function(){forge(r.id);};
+    right.appendChild(btn);
+    row.appendChild(left);
+    row.appendChild(right);
+    list.appendChild(row);
+  });
+}
+
+function updateMapList(){
+  const box=document.getElementById('mapList');
+  box.innerHTML='';
+  MAPS.forEach((m,idx)=>{
+    const card=document.createElement('div');
+    card.className='map-card';
+    const name=document.createElement('div');
+    name.className='map-name';
+    name.innerHTML=m.name+'<span class="map-req">推荐：'+REALM_NAMES[m.reqRealm]+'</span>';
+    const desc=document.createElement('div');
+    desc.className='map-desc';
+    desc.textContent=m.desc;
+    const extra=document.createElement('div');
+    extra.className='map-extra';
+    extra.textContent='妖兽等级≈'+m.baseLvl+'，危险系数 x'+m.danger.toFixed(1);
+    card.appendChild(name);
+    card.appendChild(desc);
+    card.appendChild(extra);
+    card.onclick=function(){startExplore(idx);};
+    box.appendChild(card);
+  });
+}
+
+function updateExploreState(){
+  const label=document.getElementById('exploreStateLabel');
+  if(gameState.exploring && gameState.currentMap!=null){
+    label.textContent='正在『'+MAPS[gameState.currentMap].name+'』挂机中';
+  }else{
+    label.textContent='当前未挂机';
+  }
+}
+
+function updateUI(){
+  recalcStats();
+  updateTopBar();
+  updateRolePanel();
+  updateEquipSlotsUI();
+  updateWarehouse();
+  updateBag();
+  updateShop();
+  updatePets();
+  updateForge();
+  updateMapList();
+  updateExploreState();
+}
+
+// ----------------- 日志 -----------------
+function logBattle(text){
+  const box=document.getElementById('battleLog');
+  const line=document.createElement('div');
+  line.className='log-line log-battle';
+  line.textContent=text;
+  box.appendChild(line);
+  box.scrollTop=box.scrollHeight;
+}
+function logSystem(text){
+  const box=document.getElementById('systemLog');
+  const line=document.createElement('div');
+  line.className='log-line log-system';
+  line.textContent=text;
+  box.appendChild(line);
+  box.scrollTop=box.scrollHeight;
+}
+function logLoot(text){
+  const box=document.getElementById('battleLog');
+  const line=document.createElement('div');
+  line.className='log-line log-loot';
+  line.textContent=text;
+  box.appendChild(line);
+  box.scrollTop=box.scrollHeight;
+}
+
+// ----------------- 战斗与挂机 -----------------
+function generateMonster(mapIndex){
+  const map=MAPS[mapIndex];
+  const lvl = Math.max(1,Math.round(map.baseLvl + (Math.random()-0.5)*4));
+  const hp = lvl*40*map.danger;
+  const atk = lvl*6*map.danger;
+  const def = lvl*3*map.danger*0.8;
+  const names=['野狼','凶虎','木灵','砂妖','水鬼','火蜥','雷鹰','傀儡','阴魂','战兵'];
+  const name = names[Math.floor(Math.random()*names.length)];
+  return {
+    name:name,
+    level:lvl,
+    maxHp:Math.floor(hp),
+    hp:Math.floor(hp),
+    attack:Math.floor(atk),
+    defense:Math.floor(def)
+  };
+}
+
+function battleRound(player,monster,pet,monsterType){
+  let dmg = Math.max(1, player.attack*0.9 - monster.defense);
+  monster.hp -= dmg;
+  let text = '你对'+monsterType+monster.name+'造成'+Math.round(dmg)+'点伤害。';
+  if(pet){
+    const pDmg = Math.max(1, pet.attack*0.9 - monster.defense*0.5);
+    monster.hp -= pDmg;
+    text += ' 灵宠'+pet.name+'造成'+Math.round(pDmg)+'点伤害。';
+  }
+  logBattle(text);
+  if(monster.hp<=0){
+    logBattle('你击败了'+monsterType+monster.name+'！');
+    return 'monsterDead';
+  }
+  const mDmg = Math.max(1, monster.attack*0.9 - player.defense*0.6);
+  player.hp -= mDmg;
+  logBattle(monsterType+monster.name+'对你造成'+Math.round(mDmg)+'点伤害。');
+  if(player.hp<=0) return 'playerDead';
+  return 'continue';
+}
+
+function startExplore(mapIndex){
+  const p=gameState.player;
+  if(gameState.exploring) return;
+  if(p.realmBig < MAPS[mapIndex].reqRealm){
+    alert('境界不足，建议至少达到：'+REALM_NAMES[MAPS[mapIndex].reqRealm]+'。');
+    return;
+  }
+  gameState.currentMap = mapIndex;
+  gameState.exploring = true;
+  p.hp = p.maxHp;
+  p.mp = p.maxMp;
+  document.getElementById('battleLog').innerHTML='';
+  document.getElementById('systemLog').innerHTML='';
+  document.getElementById('currentMapName').textContent = MAPS[mapIndex].name;
+  document.getElementById('exploringStatus').style.display='inline';
+  updateExploreState();
+  logSystem('开始在『'+MAPS[mapIndex].name+'』进行无限挂机修炼。');
+  const pet = gameState.activePetId?gameState.pets.find(x=>x.id===gameState.activePetId):null;
+
+  function fightNext(){
+    if(!gameState.exploring) return;
+    const monster = generateMonster(mapIndex);
+    let type='[普通]';
+    let hpMul=1,atkMul=1,defMul=1;
+    const r=Math.random();
+    if(r<0.08){
+      type='[首领]'; hpMul=5; atkMul=3; defMul=2;
+    }else if(r<0.3){
+      type='[精英]'; hpMul=2.4; atkMul=1.6; defMul=1.4;
+    }
+    monster.hp = Math.floor(monster.hp*hpMul);
+    monster.maxHp = monster.hp;
+    monster.attack = Math.floor(monster.attack*atkMul);
+    monster.defense = Math.floor(monster.defense*defMul);
+    logBattle('遇到'+type+monster.level+'级的'+monster.name+'！');
+
+    function round(){
+      if(!gameState.exploring) return;
+      const result = battleRound(p,monster,pet,type);
+      if(result==='continue'){
+        setTimeout(round,450);
+      }else if(result==='monsterDead'){
+        const baseLvl=MAPS[mapIndex].baseLvl;
+        const diffMult=type==='[普通]'?1:(type==='[精英]'?1.8:3.5);
+        const goldGain=Math.floor((baseLvl*8+Math.random()*10)*diffMult);
+        const qiGain=Math.floor(baseLvl*6*diffMult);
+        p.gold+=goldGain;
+        p.qi+=qiGain;
+        gameState.stats.totalKills++;
+        if(type==='[精英]') gameState.stats.eliteKills++;
+        if(type==='[首领]') gameState.stats.bossKills++;
+        logLoot('获得灵石'+goldGain+'，境界灵气'+qiGain+'。');
+
+        // 掉落法器
+        let gearChance = type==='[普通]'?0.2:(type==='[精英]'?0.45:0.85);
+        if(Math.random()<gearChance){
+          addGearFromDrop(mapIndex);
+          logLoot('你从尸体上搜出一件法器。');
+        }
+        // 掉落材料
+        let matChance = type==='[普通]'?0.25:(type==='[精英]'?0.5:0.8);
+        if(Math.random()<matChance){
+          const matRoll=Math.random();
+          let matId='ore1';
+          if(matRoll<0.4) matId='ore1';
+          else if(matRoll<0.7) matId='ore2';
+          else if(matRoll<0.82) matId='wood';
+          else if(matRoll<0.9) matId='jade';
+          else if(matRoll<0.96) matId='fire';
+          else matId='silver';
+          addBagItem(matId,1);
+          logLoot('你获得了一些锻造材料。');
+        }
+        // 灵宠捕获
+        let captured=false;
+        if(type!=='[普通]' && Math.random()<0.18){
+          const tpl = PET_TEMPLATES[mapIndex] || PET_TEMPLATES[PET_TEMPLATES.length-1];
+          const exists = gameState.pets.some(x=>x.name===tpl.name);
+          if(!exists){
+            const newPet={
+              id:Date.now(),
+              name:tpl.name,
+              level:1,
+              attack:tpl.attack,
+              xp:0
+            };
+            gameState.pets.push(newPet);
+            captured=true;
+            logSystem('你收服了新的灵宠『'+newPet.name+'』。');
+            if(!gameState.activePetId) gameState.activePetId=newPet.id;
+          }
+        }
+        // 灵宠经验
+        if(pet){
+          const xpGain = Math.floor(baseLvl*8*(type==='[普通]'?1:(type==='[精英]'?2.2:3.2)));
+          pet.xp += xpGain;
+          const need = pet.level*80;
+          while(pet.xp>=need){
+            pet.xp-=need;
+            pet.level++;
+            pet.attack+=7;
+            logSystem('灵宠'+pet.name+'突破到了 Lv.'+pet.level+'！');
+          }
+        }
+
+        // 胜利后自动恢复
+        p.hp=p.maxHp;
+        p.mp=p.maxMp;
+
+        updateUI();
+        if(gameState.exploring) setTimeout(fightNext,900);
+      }else if(result==='playerDead'){
+        logBattle('你被'+type+monster.name+'击败，本次战斗没有任何奖励。');
+        logSystem('你在『'+MAPS[mapIndex].name+'』中失利，稍作调息后继续挑战。');
+
+        // 失败后也恢复，但没有奖励
+        p.hp=p.maxHp;
+        p.mp=p.maxMp;
+
+        updateUI();
+        if(gameState.exploring) setTimeout(fightNext,1100);
+      }
+    }
+    round();
+  }
+  fightNext();
+}
+
+function stopExplore(){
+  if(!gameState.exploring) return;
+  gameState.exploring=false;
+  document.getElementById('exploringStatus').style.display='none';
+  updateExploreState();
+  logSystem('你结束了本次挂机修炼，准备调整状态。');
+}
+
+// ----------------- 物品使用 / 商城 / 锻造 -----------------
+function useBagItem(id){
+  const def=getBagDef(id);
+  if(!def) return;
+  const entry=gameState.bag.find(x=>x.defId===id);
+  if(!entry || entry.count<=0) return;
+  const p=gameState.player;
+  if(def.effect==='hp30'){
+    const heal=p.maxHp*0.3;
+    p.hp=Math.min(p.maxHp,p.hp+heal);
+    logSystem('你服下【'+def.name+'】，气血恢复了一部分。');
+  }else if(def.effect==='hp100'){
+    p.hp=p.maxHp;
+    logSystem('你服下【'+def.name+'】，气血尽复。');
+  }else if(def.effect==='qi500'){
+    p.qi+=500;
+    logSystem('你服下【'+def.name+'】，境界灵气大增。');
+  }else if(def.effect==='qi2000'){
+    p.qi+=2000;
+    logSystem('你服下【'+def.name+'】，气海几乎盈满。');
+  }else if(def.effect==='rootUp'){
+    if(p.rootQuality>=15){
+      logSystem('你的灵根资质已经无可提升。');
+      return;
+    }
+    p.rootQuality=Math.min(15,p.rootQuality+1);
+    logSystem('你服下【'+def.name+'】，只觉经脉重新洗炼，灵根提升到了 '+p.rootQuality+'。');
+  }else{
+    logSystem('此物暂无法使用。');
+    return;
+  }
+  entry.count--;
+  if(entry.count<=0){
+    gameState.bag=gameState.bag.filter(x=>x!==entry);
+  }
+  updateUI();
+}
+
+function buyFromShop(shopItem){
+  const p=gameState.player;
+  if(p.gold<shopItem.price){
+    logSystem('灵石不足，无法购买【'+getBagDef(shopItem.ref).name+'】。');
+    return;
+  }
+  p.gold-=shopItem.price;
+  addBagItem(shopItem.ref,1);
+  logSystem('你在商城购买了【'+getBagDef(shopItem.ref).name+'】。');
+  updateUI();
+}
+
+function forge(recipeId){
+  const recipe=FORGE_RECIPES.find(r=>r.id===recipeId);
+  if(!recipe) return;
+  const p=gameState.player;
+  if(p.gold<recipe.gold){
+    logSystem('灵石不足，无法进行锻造。');
+    return;
+  }
+  for(const k in recipe.costs){
+    if(getBagCount(k)<recipe.costs[k]){
+      logSystem('锻造材料不足，无法锻造【'+recipe.name+'】。');
+      return;
+    }
+  }
+  p.gold-=recipe.gold;
+  for(const k in recipe.costs){
+    consumeBagItem(k,recipe.costs[k]);
+  }
+  const gear=recipe.make();
+  gameState.inventory.push(gear);
+  logSystem('你在锻造台上成功锻造出【'+gear.name+'】。');
+  updateUI();
+}
+
+function sellAllByQuality(maxQ){
+  let goldGain=0;
+  const keep=[];
+  gameState.inventory.forEach(it=>{
+    if(it.equipped || it.quality>maxQ){
+      keep.push(it);
+    }else{
+      const factor=1+it.quality*0.8;
+      const base=10+it.attack*0.3+it.defense*0.4;
+      goldGain+=Math.floor(base*factor);
+    }
+  });
+  if(goldGain<=0){
+    logSystem('没有符合条件的法器可出售。');
+    return;
+  }
+  gameState.inventory=keep;
+  gameState.player.gold+=goldGain;
+  logSystem('你一键出售了部分法器，获得灵石 '+goldGain+'。');
+  updateUI();
+}
+
+function sellAllUnequipped(){
+  let goldGain=0;
+  const keep=[];
+  gameState.inventory.forEach(it=>{
+    if(it.equipped){
+      keep.push(it);
+    }else{
+      const factor=1+it.quality*0.8;
+      const base=10+it.attack*0.3+it.defense*0.4;
+      goldGain+=Math.floor(base*factor);
+    }
+  });
+  if(goldGain<=0){
+    logSystem('你没有可出售的多余法器。');
+    return;
+  }
+  gameState.inventory=keep;
+  gameState.player.gold+=goldGain;
+  logSystem('你出售了所有未装备法器，获得灵石 '+goldGain+'。');
+  updateUI();
+}
+
+// ----------------- 突破与属性分配 -----------------
+function tryBreakthrough(){
+  const p=gameState.player;
+  if(p.realmBig===REALM_NAMES.length-1 && p.realmStage===STAGE_NAMES.length-1){
+    logSystem('你已经站在凡间修士的巅峰，暂时无法再突破。');
+    return;
+  }
+  const req=getRealmReq(p);
+  if(p.qi<req){
+    logSystem('境界灵气不足，至少需要 '+req+' 才能尝试突破。');
+    return;
+  }
+  const baseRate=0.5 + p.rootQuality*0.03;
+  const failPen=0.08 + (p.realmBig+p.realmStage)*0.01;
+  const rate=Math.min(0.95,baseRate - failPen*0.5);
+  const roll=Math.random();
+  if(roll<rate){
+    p.qi-=req;
+    if(p.realmStage<STAGE_NAMES.length-1){
+      p.realmStage++;
+    }else{
+      p.realmStage=0;
+      p.realmBig=Math.min(REALM_NAMES.length-1,p.realmBig+1);
+    }
+    p.attrs.free += 2 + p.realmBig;
+    logSystem('你成功突破，境界晋升至【'+getRealmDisplay(p)+'】！获得额外属性点。');
+  }else{
+    const loss=Math.floor(req*0.25);
+    p.qi=Math.max(0,p.qi-loss);
+    logSystem('本次冲击境界失败，灵气反噬流失 '+loss+'，调整状态后再来。');
+  }
+  updateUI();
+}
+
+function addAttr(key){
+  const p=gameState.player;
+  if(p.attrs.free<=0){
+    logSystem('可分配属性不足。');
+    return;
+  }
+  p.attrs.free--;
+  if(key==='str') p.attrs.str++;
+  if(key==='phy') p.attrs.phy++;
+  if(key==='soul') p.attrs.soul++;
+  if(key==='lucky') p.attrs.lucky++;
+  updateUI();
+}
+
+function autoAllocAttr(){
+  const p=gameState.player;
+  let n=p.attrs.free;
+  if(n<=0){
+    logSystem('当前没有可分配的属性点。');
+    return;
+  }
+  while(p.attrs.free>0){
+    if(p.attrs.str<p.attrs.phy) addAttr('str');
+    else if(p.attrs.phy<p.attrs.str) addAttr('phy');
+    else if(p.attrs.soul<(p.attrs.str+p.attrs.phy)/2) addAttr('soul');
+    else addAttr('lucky');
+  }
+  logSystem('已自动分配属性点。');
+}
+
+// ----------------- 存档 -----------------
+const SAVE_KEY='xuanyu_idle_save_v3';
+
+function saveGame(){
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify(gameState));
+    logSystem('自动存档完成。');
+  }catch(e){
+    console.error(e);
+  }
+}
+
+function loadGame(){
+  try{
+    const raw=localStorage.getItem(SAVE_KEY);
+    if(!raw){
+      gameState=defaultState();
+      return;
+    }
+    const obj=JSON.parse(raw);
+    gameState = Object.assign(defaultState(),obj);
+    if(!gameState.player || !gameState.player.attrs){
+      gameState=defaultState();
+    }
+  }catch(e){
+    console.error(e);
+    gameState=defaultState();
+  }
+}
+
+function resetGame(){
+  if(!confirm('确定要重开？本地存档将被覆盖。')) return;
+  gameState=defaultState();
+  saveGame();
+  logSystem('你斩断前尘，重新踏上修道之路。');
+  updateUI();
+}
+
+// ----------------- 事件绑定 -----------------
+function initEvents(){
+  document.getElementById('btnBreak').onclick=tryBreakthrough;
+  document.getElementById('btnAutoAlloc').onclick=autoAllocAttr;
+  document.getElementById('btnStop').onclick=stopExplore;
+  document.getElementById('btnSave').onclick=saveGame;
+  document.getElementById('btnLoad').onclick=function(){loadGame();updateUI();logSystem('已尝试从本地读取存档。');};
+  document.getElementById('btnReset').onclick=resetGame;
+  document.getElementById('btnSellAll').onclick=sellAllUnequipped;
+  document.getElementById('btnSellByQuality').onclick=function(){
+    const val=parseInt(document.getElementById('sellQualitySelect').value,10);
+    sellAllByQuality(val);
+  };
+
+  // tab 切换
+  document.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      const group = tab.parentElement;
+      const isBottom = group.parentElement.parentElement.querySelectorAll('.tab-content').length>2;
+      if(group.parentElement.parentElement.querySelector('#tab-warehouse')){
+        // bottom panel tabs
+        group.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+        tab.classList.add('active');
+        const id = tab.getAttribute('data-tab');
+        group.parentElement.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+        const target = document.getElementById('tab-'+id);
+        if(target) target.classList.add('active');
+      }else{
+        // right panel tabs (背包/商城)
+        if(tab.getAttribute('data-tab')==='bag' || tab.getAttribute('data-tab')==='shop'){
+          group.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById('tab-bag').classList.remove('active');
+          document.getElementById('tab-shop').classList.remove('active');
+          const id=tab.getAttribute('data-tab');
+          const target=document.getElementById('tab-'+id);
+          if(target) target.classList.add('active');
+        }
+      }
+    });
+  });
+}
+
+// ----------------- 自动修炼 & 周期逻辑 -----------------
+function tickIdle(){
+  const p=gameState.player;
+  const regenHp = 1 + p.attrs.phy*0.2;
+  const regenMp = 0.5 + p.attrs.soul*0.25;
+  p.hp = Math.min(p.maxHp,p.hp+regenHp);
+  p.mp = Math.min(p.maxMp,p.mp+regenMp);
+  const qiGain = 0.25 + p.rootQuality*0.08;
+  p.qi += qiGain;
+  if(gameState.exploring && gameState.currentMap!=null){
+    p.qi += qiGain*0.6;
+  }
+  updateTopBar();
+  document.getElementById('roleQi').textContent=Math.floor(p.qi)+' / '+getRealmReq(p);
+}
+
+setInterval(()=>{
+  if(!gameState) return;
+  tickIdle();
+},5000);
+
+setInterval(()=>{
+  if(!gameState) return;
+  saveGame();
+},30000);
+
+// ----------------- 启动 -----------------
+loadGame();
+recalcStats();
+initEvents();
+updateUI();
+logSystem('欢迎回到《玄域修道录 · 无限挂机版》，道友可以选择地图开始挂机修炼。');
+
+</script>
+</body>
+</html>
